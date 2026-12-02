@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محلات الريس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      font-family: 'Cairo', Arial, sans-serif;
+      direction: rtl;
+      min-height: 100vh;
+      padding: 40px 16px 60px;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 20px 44px;
+      margin-bottom: 30px;
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .p1 {
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.35;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .p2 {
+      font-size: 18px;
+      max-width: 650px;
+      text-align: center;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      display: inline-block;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.5);
+    }
+
+    .mattress-card {
+      background: linear-gradient(145deg, #182032, #131b2c);
+      border: 1px solid #2b354b;
+      border-radius: 24px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 520px;
+      margin: 45px auto 24px;
+      text-align: right;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mattress-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #f59e0b, #60a5fa);
+    }
+
+    .mattress-card:hover {
+      transform: translateY(-5px);
+      border-color: #f59e0b;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon-box, .icon-box2 {
+      background: linear-gradient(135deg, #1e3a8a, #1e3154);
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.4);
+    }
+
+    .mattress-card h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .mattress-card p {
+      color: #94a3b8;
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .mattress-card a {
+      display: inline-block;
+      color: #f59e0b;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 18px;
+      border-radius: 20px;
+      background-color: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .mattress-card a:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+    }
+
+    .product-item {
+      background-color: #161f33;
+      border: 1px solid #263147;
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      margin: 24px auto;
+      padding: 18px 18px 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .img1, .img2, .img5, .img6, .img8 {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border: 2px solid #2b354b;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .ima3-slider, .ima4-slider, .img7-slider, .img8-slider, .img9-slider {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #2b354b;
+      background-color: #0f172a;
+    }
+
+    .img3-slide, .img4-slide, .img7-slide, .img8-slide, .img9-slide {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    .img3-slide.active,
+    .img4-slide.active,
+    .img7-slide.active,
+    .img8-slide.active,
+    .img9-slide.active {
+      display: block;
+    }
+
+    .img3-arrow, .img4-arrow, .img7-arrow, .img8-arrow, .img9-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+      z-index: 2;
+    }
+
+    .img3-arrow:hover,
+    .img4-arrow:hover,
+    .img7-arrow:hover,
+    .img8-arrow:hover,
+    .img9-arrow:hover {
+      background-color: #f59e0b;
+      color: #0f172a;
+      border-color: #f59e0b;
+    }
+
+    .img3-prev, .img4-prev, .img7-prev, .img8-prev, .img9-prev {
+      left: 12px;
+    }
+
+    .img3-next, .img4-next, .img7-next, .img8-next, .img9-next {
+      right: 12px;
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      margin: 16px 0 8px;
+      background-color: rgba(15, 23, 42, 0.6);
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #2b354b;
+    }
+
+    .star-icon {
+      color: #f59e0b;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .evalu {
+      color: #fbbf24;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .evalu2 {
+      color: #94a3b8;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cart-title {
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 700;
+      text-align: right;
+      margin: 0 0 8px;
+    }
+
+    .car-desc {
+      color: #cbd5e1;
+      font-size: 15px;
+      text-align: right;
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .footer-section {
+      max-width: 520px;
+      margin: 50px auto 0;
+      background: linear-gradient(145deg, #182032, #0f172a);
+      border: 1px solid #2b354b;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .footer-section h4 {
+      font-size: 20px;
+      color: #f59e0b;
+      margin-bottom: 10px;
+    }
+
+    .footer-section p {
+      color: #e2e8f0;
+      font-size: 16px;
+      margin-bottom: 14px;
+    }
+
+    .phone-badge {
+      display: inline-block;
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #38bdf8;
+      padding: 6px 14px;
+      border-radius: 12px;
+      margin: 5px 4px;
+      font-weight: 700;
+      direction: ltr;
+      letter-spacing: 0.5px;
+    }
+
+    .dev-credit {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #2b354b;
+    }
+
+    .dev-credit h5 {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <p class="p1">محلات الريس</p>
+      <p class="p1">
+        راحتك في النوم &#1548;اناقه مجلسك وانطلاقتك علي الطريق
+      </p>
+      <p class="p2">
+        وجهتك المتكامله لمراتب النوم الطبيه &#1548;تنجيد لكراسي الجلوس بافخم الخامات &#1548;الدراجات الهواىيه 
+      </p>
+      <a href="#sections" class="btn"> ↓ تصفح المنتجات والخدمات </a>
+    </header>
+
+    <main id="sections">
+      <div class="mattress-card" id="mattresses-sec">
+        <div class="icon-box">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#60a5fa">
+            <rect x="2" y="13" width="20" height="4" rx="1"/>
+            <rect x="2" y="9" width="2" height="10"/>
+            <rect x="20" y="11" width="2" height="8"/>
+            <rect x="5" y="10" width="5" height="3" rx="1"/>
+          </svg>
+        </div>
+        <h2>قسم مراتب النوم الفاخرة </h2>
+        <p> ووسائد داعمة لي العمود الفقري لنوم عميق ومريح &#1548;مراتب طبية </p>
+        <a href="#mattress-products">تصفح مراتب النوم</a>
+      </div>
+
+      <div id="mattress-products">
+        <div class="product-item">
+          <img class="img1" src="https://tse1.mm.bing.net/th/id/OIP.JETtgIG7383zYjiIeyMiXQHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="مرتبة لي مار">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">4.9</span>
+            <span class="evalu2">(154 تقييم)</span>
+          </div>
+          <h3 class="cart-title">مرتبة لي مار </h3>
+          <p class="car-desc">
+            مرتبة ياي طبية عالية الكثافة تتكيف مع انحناءات الجسم لتخفيف الام الظهر والرقبة بارتفاع 28 والمقاسات المختلفة
+          </p>
+        </div>
+
+        <div class="product-item">
+          <img class="img2" src="https://www.hospitalbedscn.com/wp-content/uploads/orthopedic-mattresses.jpg" alt="مرتبة طبية للمستشفيات">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">4.5</span>
+            <span class="evalu2">(138 تقييم)</span>
+          </div>
+          <h3 class="cart-title">مرتبة طبية مرنة لاسرة المستشفيات </h3>
+          <p class="car-desc">
+            بفضل هيكلهاالمقسم الي 3 الجزاء مرنة تتوافق بانسيابية مع حركة السرير الطبي &#9733;صممت بعناية لتوفير اقصى درجات الراحة والدعم لي المرضى 
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="ima3-slider">
+            <img class="img3-slide active" src="https://media.istockphoto.com/id/1435155767/photo/pink-extruded-polystyrene-foam-thermal-insulation-boards-stacked-in-the-construction-site.jpg?s=612x612&w=0&k=20&c=VSbNE4r0ORzXHA7PsZ01Vta55wMCzZx-hufHE1STtX0=" alt="صورة 1"> 
+            <img class="img3-slide" src="https://www.advancedseals.co.uk/wp-content/uploads/2020/09/pink-antistatic-polyurethane-foam-sheets-350x350.jpg" alt="صورة 2">
+            <img class="img3-slide" src="https://tse3.mm.bing.net/th/id/OIP.91xIm_V2Q4DjNnGlDFKarAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 3">
+            <button type="button" class="img3-arrow img3-prev" onclick="moveImg3(-1)">&#10094;</button>
+            <button type="button" class="img3-arrow img3-next" onclick="moveImg3(1)">&#10095;</button>
+          </div>
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">4.0</span>
+            <span class="evalu2">(122 تقييم)</span>
+          </div>
+          <h3 class="cart-title">مراتب التنجيد</h3>
+          <p class="car-desc">
+            مراتب زات مقاسات مختلفة تستخدم لي تنجيد كراسي الجلوس 
+          </p>
+        </div>
+      </div>
+
+      <div class="mattress-card" id="fabrics-sec">
+        <div class="icon-box2">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#60a5fa">
+            <rect x="4" y="4" width="16" height="8" rx="1"/>
+            <rect x="4" y="10" width="12" height="10"/>
+            <rect x="7" y="13" width="6" height="1.5"/>
+            <rect x="7" y="16" width="6" height="1.5" rx="1"/>
+          </svg>
+        </div>
+        <h2>قسم الاقمشة </h2>
+        <p>اقمشة فاخرة ومتينة بالوان ونقوش متنوعة لتنجيد الكراسي </p>
+        <a href="#fabrics-products">تصفح اقمشة التنجيد</a>
+      </div>
+
+      <div id="fabrics-products">
+        <div class="product-item">
+          <img class="img5" src="https://img.freepik.com/premium-photo/colorful-fabric-samples-different-types-fabrics-concept-choosing-fabrics-tailoring-clothes-interior-decoration_14117-105467.jpg?w=2000" alt="اقمشة">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title">افضل انواع الاقمشة</h3>
+          <p class="car-desc">
+            اقمشة تنجيد فاخرة مقاومة لي للهتراء وسهلة التنضيف بتصاميم والوان متنوعة تناسب كافة الاذواق
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="ima4-slider">
+            <img class="img4-slide active" src="https://alnassaj.com/wp-content/uploads/2024/10/Jute-cotton-fabric-3-1024x683.jpg" alt="صورة 1"> 
+            <img class="img4-slide" src="https://static.fibre2fashion.com/Newsresource/images/284/textile-market_295977.jpg" alt="صورة 2">
+            <img class="img4-slide" src="https://as2.ftcdn.net/v2/jpg/09/23/63/19/1000_F_923631940_T82jhfBkmESXGt2vqJWGIQ81zEcuLHGb.jpg" alt="صورة 3">
+            <button type="button" class="img4-arrow img4-prev" onclick="moveImg4(-1)">&#10094;</button>
+            <button type="button" class="img4-arrow img4-next" onclick="moveImg4(1)">&#10095;</button>
+          </div>
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title">تشكيلة اقمشة تنجيد عالية الجودة</h3>
+          <p class="car-desc">
+            اختار من بين افضل انواع اقمشة تنجيد لتنجيد الكراسي والكنب بالوان عصرية وخامات مريحة
+          </p>
+        </div>
+      </div>
+
+      <div class="mattress-card" id="bikes-sec">
+        <div class="icon-box">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#60a5fa">
+            <rect x="9" y="8" width="4" height="2" rx="1" />
+            <rect x="14" y="6.5" width="4" height="1.8" rx="0.9" />
+            <rect x="15.5" y="7.5" width="1.8" height="5" rx="0.8" />
+            <rect x="10.2" y="9.5" width="1.8" height="7" rx="0.8" />
+            <rect x="6" y="13.5" width="12" height="1.8" rx="0.9" transform="rotate(-12 12 14.4)" />
+            <rect x="11.5" y="11" width="1.8" height="6" rx="0.8" transform="rotate(28 12.4 14)" />
+            <circle cx="6.5" cy="16.5" r="3.2" />
+            <circle cx="17.5" cy="16.5" r="3.2" />
+          </svg>
+        </div>
+        <h2>قسم الدراجات الهوائية</h2>
+        <p>دراجات هوائية رياضية وعصرية لجميع الأعمار، مع إكسسوارات وقطع غيار</p>
+        <a href="#bikes-products">تصفح الدراجات الهوائية</a>
+      </div>
+
+      <div id="bikes-products">
+        <div class="product-item">
+          <img class="img6" src="https://m.media-amazon.com/images/I/71he+QXGndL._AC_SL1191_.jpg" alt="مرتبة طبية للمستشفيات">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title">دراجات هوائية </h3>
+          <p class="car-desc">
+            ماعندك قروش لي موتر او عجلة موتر جبنا ليك الحل عجلة تشبة الموتر في السرعة والخفة وارخط خيار ليك
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="img7-slider">
+            <img class="img7-slide active" src="https://tse3.mm.bing.net/th/id/OIP.prqr8doOwTLVwqTwgS8wFwHaE1?r=0&pid=ImgDet&w=474&h=309&rs=1&o=7&rm=3" alt="صورة 1">
+            <img class="img7-slide" src="https://tse3.mm.bing.net/th/id/OIP.vn3_O86IyyhsLYk0aGj7NAHaFJ?r=0&pid=ImgDet&w=474&h=329&rs=1&o=7&rm=3" alt="صورة 2">
+            <img class="img7-slide" src="https://www.bikehacks.com/wp-content/uploads/2020/03/Mongoose-Dolomite-Fat-Tire-Mountain-Bike-Saddle.jpg" alt="صورة 3">
+            <button type="button" class="img7-arrow img7-prev" onclick="moveImg7(-1)">&#10094;</button>
+            <button type="button" class="img7-arrow img7-next" onclick="moveImg7(1)">&#10095;</button>
+          </div>
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">4.5</span>
+            <span class="evalu2">(138 تقييم)</span>
+          </div>
+          <h3 class="cart-title"> كراسي جلوس مصنعة بافضل الادوات </h3>
+          <p class="car-desc">
+            فرش كراسك علينا ورينا طلبك وبنسلمك ليو 
+          </p>
+        </div>
+      </div>
+
+      <div class="mattress-card" id="chairs-sec">
+        <div class="icon-box">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#60a5fa">
+            <path d="M5 7C5 5.34 6.34 4 8 4H16C17.66 4 19 5.34 19 7V11H17.5V9.5C17.5 8.67 16.83 8 16 8H8C7.17 8 6.5 8.67 6.5 9.5V11H5V7Z" />
+            <rect x="6" y="12" width="12" height="3.2" rx="1.4" />
+            <rect x="3.5" y="9.5" width="2.2" height="6" rx="1.1" />
+            <rect x="18.3" y="9.5" width="2.2" height="6" rx="1.1" />
+            <rect x="6" y="15.8" width="2" height="4.2" rx="1" />
+            <rect x="16" y="15.8" width="2" height="4.2" rx="1" />
+          </svg>
+        </div>
+        <h2>كراسي الجلوس</h2>
+        <p>تشكيلة مريحة وعصرية تناسب جميع المساحات</p>
+        <a href="#chairs-products">تصفح كراسي الجلوس</a>
+      </div>
+
+      <div id="chairs-products">
+        <div class="product-item">
+          <img class="img8" src="https://img.jamesedition.com/listing_images/2025/03/07/12/58/11/805f197e-928f-4ef1-9fe0-e9e161385232/je/1100xxs.jpg" alt="اطقم جلوس">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title">اطقم جلوس فاخرة</h3>
+          <p class="car-desc">
+            اجود انواع اطقم الجلوس المستخدمة
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="img8-slider">
+            <img class="img8-slide active" src="https://s3.amazonaws.com/homestratosphere/wp-content/uploads/2014/07/8way-living-room-sectional-sofa.jpg" alt="صورة 1">
+            <img class="img8-slide" src="https://tse2.mm.bing.net/th/id/OIP.Xu43Xp_iIsDeLJGRYW0mOwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 2">
+            <img class="img8-slide" src="https://menterarchitects.com/wp-content/uploads/2017/09/fantastic-sectional-sofa-with-oversized-ottoman-sectional-sofas-throughout-sectional-sofa-with-oversized-ottoman.jpg" alt="صورة 3">
+            <button type="button" class="img8-arrow img8-prev" onclick="moveImg8(-1)">&#10094;</button>
+            <button type="button" class="img8-arrow img8-next" onclick="moveImg8(1)">&#10095;</button>
+          </div>
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">4.5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title"> دراجات هوائية سريعة</h3>
+          <p class="car-desc">
+            نوفر لك افضل انواع الدراجاحات الهوائية في الاسواق 
+          </p>
+        </div>
+
+        <div class="product-item">
+          <img class="img6" src="https://tse2.mm.bing.net/th/id/OIP.LmmocsVZtcvvY7Ss3C1dnAHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="مخدات  ">
+          <div class="rating-row">
+            <span class="star-icon">&#9733;</span>
+            <span class="evalu">5</span>
+            <span class="evalu2">(170 تقييم)</span>
+          </div>
+          <h3 class="cart-title">مخدات سعودية وسودانية </h3>
+          <p class="car-desc">
+            اجود انواع المخدادات
+          </p>
+        </div>
+
+        <div class="product-item">
+          <div class="img9-slider">
+            <img class="img9-slide active" src="https://tse3.mm.bing.net/th/id/OIF.yL3gshU55KFgcQDHuRBgJA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 1">
+            <img class="img9-slide" src="https://tse1.mm.bing.net/th/id/OIF.6EiFoy1XUAY7psPhkx2nHg?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 2">
+            <img class="img9-slide" src="https://tse2.mm.bing.net/th/id/OIP.XwKEfsCLLIiQUyfaa7w9YgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 3">
+            <img class="img9-slide" src="https://tse2.mm.bing.net/th/id/OIP.qRtn5VLzu1bOWqx53rrMKwHaHP?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صوره 4">
+            <img class="img9-slide" src="https://tse3.mm.bing.net/th/id/OIP.qGKFyWUyEGm8XU-IAwqP6gHaHD?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 5">
+            <img class="img9-slide" src="https://tse1.mm.bing.net/th/id/OIP.XK9iYConipM5iV1ffrcOiwHaGu?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 6">
+            <img class="img9-slide" src="https://tse3.mm.bing.net/th/id/OIF.YE6x6H4ajLPxvUDw27jobg?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="صورة 7">
+            <button type="button" class="img9-arrow img9-prev" onclick="moveImg9(-1)">&#10094;</button>
+            <button type="button" class="img9-arrow img9-next" onclick="moveImg9(1)">&#10095;</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-section">
+      <h4>موقعنا السوق الشعبي</h4>
+      <p>
+        ارقام التلفونات<br>
+        <span class="phone-badge">01179451118</span>
+        <span class="phone-badge">0122095671</span>
+      </p>
+      <div class="dev-credit">
+        <h5>شركة zenx لصناعة المواقع والتطوير</h5>
+        <p>
+          رقم الهاتف<br>
+          <span class="phone-badge">0121148028</span>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    let img3Index = 0;
+    const img3Slides = document.querySelectorAll('.img3-slide');
+    function moveImg3(step) {
+      if (img3Slides.length === 0) return;
+      img3Slides[img3Index].classList.remove('active');
+      img3Index = (img3Index + step + img3Slides.length) % img3Slides.length;
+      img3Slides[img3Index].classList.add('active');
+    }
+
+    let img4Index = 0;
+    const img4Slides = document.querySelectorAll('.img4-slide');
+    function moveImg4(step) {
+      if (img4Slides.length === 0) return;
+      img4Slides[img4Index].classList.remove('active');
+      img4Index = (img4Index + step + img4Slides.length) % img4Slides.length;
+      img4Slides[img4Index].classList.add('active');
+    }
+
+    let img7Index = 0;
+    const img7Slides = document.querySelectorAll('.img7-slide');
+    function moveImg7(step) {
+      if (img7Slides.length === 0) return;
+      img7Slides[img7Index].classList.remove('active');
+      img7Index = (img7Index + step + img7Slides.length) % img7Slides.length;
+      img7Slides[img7Index].classList.add('active');
+    }
+
+    let img8Index = 0;
+    const img8Slides = document.querySelectorAll('.img8-slide');
+    function moveImg8(step) {
+      if (img8Slides.length === 0) return;
+      img8Slides[img8Index].classList.remove('active');
+      img8Index = (img8Index + step + img8Slides.length) % img8Slides.length;
+      img8Slides[img8Index].classList.add('active');
+    }
+
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.img9-slide');
+    function updateSlider(index) {
+      if (slides.length === 0) return;
+      slides.forEach((slide) => slide.classList.remove('active'));
+      currentSlideIndex = (index + slides.length) % slides.length;
+      slides[currentSlideIndex].classList.add('active');
+    }
+    function moveImg9(direction) {
+      updateSlider(currentSlideIndex + direction);
+    }
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') moveImg9(1);
+      if (event.key === 'ArrowLeft') moveImg9(-1);
+    });
+  </script>
+</html>
+</body>
